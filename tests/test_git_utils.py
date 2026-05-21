@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from mimo_commit.git_utils import (
+from commitsage.git_utils import (
     DiffStat,
     GitError,
     get_diff_stat,

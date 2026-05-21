@@ -1,13 +1,13 @@
 """
-mimo-commit CLI.
+commitsage CLI.
 
 Usage:
-    mimo-commit              # generate, preview, then prompt to commit
-    mimo-commit --auto       # generate and commit immediately, no prompt
-    mimo-commit --dry-run    # generate and print only, never commit
-    mimo-commit --diff FILE  # use a diff from a file instead of staged changes
-    mimo-commit --json       # emit JSON, never commit
-    mimo-commit --version
+    commitsage              # generate, preview, then prompt to commit
+    commitsage --auto       # generate and commit immediately, no prompt
+    commitsage --dry-run    # generate and print only, never commit
+    commitsage --diff FILE  # use a diff from a file instead of staged changes
+    commitsage --json       # emit JSON, never commit
+    commitsage --version
 """
 
 from __future__ import annotations
@@ -22,9 +22,9 @@ from pathlib import Path
 from rich.console import Console
 from rich.panel import Panel
 
-from mimo_commit import __version__
-from mimo_commit.generator import generate
-from mimo_commit.git_utils import (
+from commitsage import __version__
+from commitsage.generator import generate
+from commitsage.git_utils import (
     GitError,
     get_diff_stat,
     get_recent_commits,
@@ -32,7 +32,7 @@ from mimo_commit.git_utils import (
     is_repo,
     truncate_diff,
 )
-from mimo_commit.mimo_client import MiMoClient, MiMoError
+from commitsage.mimo_client import MiMoClient, MiMoError
 
 
 def _load_dotenv() -> None:
@@ -89,10 +89,10 @@ def _confirm(prompt: str) -> bool:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="mimo-commit",
+        prog="commitsage",
         description="AI-powered conventional commit generator (powered by Xiaomi MiMo).",
     )
-    parser.add_argument("--version", action="version", version=f"mimo-commit {__version__}")
+    parser.add_argument("--version", action="version", version=f"commitsage {__version__}")
     parser.add_argument("--auto", action="store_true", help="Commit immediately without prompting")
     parser.add_argument("--dry-run", action="store_true", help="Print message only, never commit")
     parser.add_argument("--json", action="store_true", help="Emit raw JSON, never commit")
@@ -145,7 +145,7 @@ def main(argv: list[str] | None = None) -> int:
     console.print(
         Panel(
             rendered,
-            title=f"[bold]mimo-commit[/]   draft   [dim]({msg.type}{'!' if msg.breaking else ''})[/]",
+            title=f"[bold]commitsage[/]   draft   [dim]({msg.type}{'!' if msg.breaking else ''})[/]",
             border_style="cyan",
         )
     )

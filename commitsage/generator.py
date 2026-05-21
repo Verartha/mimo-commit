@@ -12,7 +12,7 @@ import json
 from dataclasses import dataclass
 from typing import Any
 
-from mimo_commit.mimo_client import MiMoClient, MiMoError, MiMoResponse
+from commitsage.mimo_client import MiMoClient, MiMoError, MiMoResponse
 
 
 SYSTEM_PROMPT = """You are an expert software engineer who writes precise,

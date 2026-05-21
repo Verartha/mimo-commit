@@ -3,7 +3,7 @@ requires = ["setuptools>=68.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "mimo-commit"
+name = "commitsage"
 version = "0.1.0"
 description = "AI-powered conventional commit message generator powered by Xiaomi MiMo"
 readme = "README.md"
@@ -34,7 +34,7 @@ dev = [
 ]
 
 [project.scripts]
-mimo-commit = "mimo_commit.cli:main"
+commitsage = "commitsage.cli:main"
 
 [tool.ruff]
 target-version = "py310"

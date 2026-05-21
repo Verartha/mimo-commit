@@ -1,11 +1,14 @@
-# mimo-commit
+# commitsage
 
-> AI-powered Conventional Commits generator.
-> Powered by **Xiaomi MiMo** long-chain reasoning.
+> The git commit, written for you. **By MiMo.**
+>
+> AI-powered Conventional Commits generator with structured reasoning,
+> closed-vocabulary classification, and breaking-change detection.
 
 [![Built with MiMo](https://img.shields.io/badge/Built%20with-Xiaomi%20MiMo-FF6900)](https://platform.xiaomimimo.com/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Tests: 19 passing](https://img.shields.io/badge/tests-19%20passing-success.svg)](#run-the-tests)
 
 ---
 
@@ -13,7 +16,7 @@
 
 Most developers either skip writing meaningful commit messages or ship one-liners like `update`, `fix bug`, `wip`. Existing AI commit tools either hand the diff to a small model with no rubric (output is bland) or use a giant model with no constraints (output is verbose and creative-fictional).
 
-**mimo-commit** delegates the *judgement* part of writing a commit to **MiMo** — what type, what scope, what's worth mentioning, what's breaking — while keeping the *mechanical* parts (reading the diff, invoking git) in code.
+**commitsage** delegates the *judgement* part of writing a commit to **MiMo** — what type, what scope, what's worth mentioning, what's breaking — while keeping the *mechanical* parts (reading the diff, invoking git) in code.
 
 You get:
 
@@ -45,8 +48,8 @@ The model is a **drop-in dependency**, not optional — without MiMo, this tool 
 ## Install
 
 ```bash
-git clone https://github.com/Verartha/mimo-commit.git
-cd mimo-commit
+git clone https://github.com/Verartha/commitsage.git
+cd commitsage
 python -m venv .venv && source .venv/bin/activate
 pip install -e .
 cp .env.example .env
@@ -62,26 +65,26 @@ Get a MiMo API key (free credit on signup) at <https://platform.xiaomimimo.com/>
 git add -p
 
 # Interactive: preview, then prompt y/N to commit
-mimo-commit
+commitsage
 
 # One-shot: generate and commit, no prompt
-mimo-commit --auto
+commitsage --auto
 
 # Preview only, never commit
-mimo-commit --dry-run
+commitsage --dry-run
 
 # Pipe-friendly JSON
-mimo-commit --json | jq .
+commitsage --json | jq .
 
 # Generate from a saved diff file (e.g. for CI)
 git diff > /tmp/d.patch
-mimo-commit --diff /tmp/d.patch --dry-run
+commitsage --diff /tmp/d.patch --dry-run
 ```
 
 Sample preview:
 
 ```
-╭─ mimo-commit   draft   (feat) ─────────────────────────────╮
+╭─ commitsage   draft   (feat) ─────────────────────────────╮
 │ feat(cli): add --json output mode for pipe-friendly use     │
 │                                                             │
 │ - Emit raw generator output as JSON, suppress rich panels.  │
@@ -125,8 +128,8 @@ The split is deliberate: deterministic steps stay in code, judgement stays in th
 ## Project layout
 
 ```
-mimo-commit/
-├── mimo_commit/
+commitsage/
+├── commitsage/
 │   ├── cli.py            # argparse entry point + Rich rendering + git commit
 │   ├── git_utils.py      # subprocess wrapper for git diff/stat/log
 │   ├── generator.py      # MiMo system prompt + JSON parser + render
@@ -152,9 +155,9 @@ All tests run offline. No MiMo API key required to run them.
 ## Roadmap
 
 - [ ] `--ammend` mode: pull current commit message, suggest a refinement
-- [ ] `prepare-commit-msg` git hook installer (`mimo-commit install-hook`)
+- [ ] `prepare-commit-msg` git hook installer (`commitsage install-hook`)
 - [ ] Multi-language subject lines (zh / id / en)
-- [ ] Repo-level config (`.mimo-commit.toml`) for type vocabulary, max subject length, scope whitelist
+- [ ] Repo-level config (`.commitsage.toml`) for type vocabulary, max subject length, scope whitelist
 - [ ] Token-budgeted streaming for very large diffs
 
 ## License

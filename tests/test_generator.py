@@ -2,7 +2,7 @@
 
 import pytest
 
-from mimo_commit.generator import CommitMessage, _parse_json_loose
+from commitsage.generator import CommitMessage, _parse_json_loose
 
 
 def test_parses_clean_json() -> None:

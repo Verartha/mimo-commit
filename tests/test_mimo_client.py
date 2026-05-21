@@ -2,7 +2,7 @@
 
 import pytest
 
-from mimo_commit.mimo_client import MiMoClient, MiMoError
+from commitsage.mimo_client import MiMoClient, MiMoError
 
 
 def test_raises_when_api_key_missing() -> None:
